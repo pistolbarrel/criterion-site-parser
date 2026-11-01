@@ -63,9 +63,9 @@ class CriterionParser:
         for movie in movies_list:
             url = movie[0]
             movie_parser = None
-            if 'films' in url:
+            if '/films/' in url:
                 movie_parser = CriterionMovieParse.MovieParse(url)
-            elif 'supplements' in url:
+            elif '/supplements/' in url:
                 movie_parser = CriterionSupplementParse.SupplementParse(url)
             if movie_parser is not None:
                 self.all_movie_parsed_data.append(movie_parser.get_parsed_info())
