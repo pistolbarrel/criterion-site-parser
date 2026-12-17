@@ -47,6 +47,8 @@ class CriterionParser:
             if not args.skipsupplements:
                 self.series_name, self.extracted_episode_info = CriterionParser.get_collection_info(self.soup)
                 self.gather_movie_list_info(self.extracted_episode_info)
+                if (len(self.all_movie_parsed_data) == 1):
+                    self.series_name = ''
 
         elif self.url_type == 'collection':
             self.series_name, self.extracted_episode_info = CriterionParser.get_collection_info(self.soup)
